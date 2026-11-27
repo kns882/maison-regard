@@ -1,0 +1,22 @@
+{
+  "name": "maison-regard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini site editorial para Maison Regard — demonstração fictícia criada pela Achei na Área. HTML, CSS e JS sem dependências.",
+  "keywords": [
+    "mini-site",
+    "site-editorial",
+    "lash-designer",
+    "template",
+    "static-site"
+  ],
+  "author": "Achei na Área",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "python3 -m http.server 4173",
+    "serve": "npx --yes serve . -l 4173"
+  }
+}

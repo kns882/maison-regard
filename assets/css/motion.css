@@ -1,0 +1,200 @@
+/* ==========================================================================
+   MOVIMENTO — entradas editoriais, máscaras, parallax e microinterações
+   Todas as informações permanecem visíveis quando o movimento é reduzido.
+   ========================================================================== */
+
+/* Estado inicial apenas quando o JS está ativo (html.js) */
+html.js [data-reveal] {
+  will-change: opacity, transform, clip-path;
+}
+
+html.js [data-reveal="rise"] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.9s var(--ease-out), transform 0.95s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+html.js [data-reveal="rise"].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+html.js [data-reveal="fade"] {
+  opacity: 0;
+  transition: opacity 1.3s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+html.js [data-reveal="fade"].is-in {
+  opacity: 1;
+}
+
+/* Máscara aplicada ao quadro, disparada pelo item observado */
+html.js .gallery__item[data-reveal="mask"] .gallery__frame {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transition: clip-path 1.2s var(--ease-out), opacity 0.7s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+html.js .gallery__item[data-reveal="mask"].is-in .gallery__frame {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+html.js [data-reveal="line"] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.2s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+html.js [data-reveal="line"].is-in {
+  transform: scaleX(1);
+}
+
+/* Títulos revelados linha a linha */
+html.js [data-lines] .line > span {
+  transform: translate3d(0, 112%, 0);
+  transition: transform 1.15s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 105ms + 90ms);
+}
+
+html.js [data-lines].is-in .line > span {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Painel fotográfico: entrada por máscara */
+html.js .plate {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.35s var(--ease-out);
+}
+
+html.js .plate.is-ready {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Microinterações dos atalhos */
+.quick__link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--wine);
+  transform: translateX(-50%);
+  transition: width 0.5s var(--ease-out);
+}
+
+.quick__link:hover::after,
+.quick__link:focus-visible::after {
+  width: 38%;
+}
+
+.quick__link:hover {
+  background: rgba(199, 170, 136, 0.14);
+}
+
+.quick__link:hover .quick__icon {
+  transform: translateY(-2px) scale(1.07);
+}
+
+.quick__link:hover .quick__label {
+  color: var(--wine);
+}
+
+/* Ícones que respiram */
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.hero__detail img {
+  animation: detailIn 1.6s var(--ease-out) both;
+}
+
+@keyframes detailIn {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.08);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+/* Entrada da imagem do ateliê */
+.still img {
+  transition: transform 1.4s var(--ease-out);
+}
+
+/* ------------------------------------------------------- REDUÇÃO */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  html.js [data-reveal],
+  html.js [data-reveal].is-in {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  html.js [data-lines] .line > span {
+    transform: none !important;
+  }
+
+  html.js .plate {
+    clip-path: none !important;
+  }
+
+  html.js .gallery__item[data-reveal="mask"] .gallery__frame {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .plate__item img,
+  .gallery__frame img {
+    transform: none !important;
+  }
+
+  .hero__detail img {
+    animation: none !important;
+  }
+
+  .hero__bottom .rule::after {
+    display: none;
+  }
+
+  .intro {
+    display: none !important;
+  }
+
+  .bookbar {
+    transition: none;
+  }
+}
+
+/* Sem JS: tudo visível, sem estados escondidos */
+html:not(.js) .intro {
+  display: none;
+}

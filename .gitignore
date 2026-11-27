@@ -1,0 +1,24 @@
+# Dependências (o projeto não usa nenhuma, mas o gerador pode)
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs e ambiente
+*.log
+.env
+.env.*
+
+# Pacotes de entrega
+*.zip
+
+# Cache de ferramentas
+.cache/
+dist/
